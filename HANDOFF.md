@@ -4,7 +4,7 @@
 
 ## Проект
 
-- Сайт-портфолио обложек для YouTube: **ONLY thumbs** (`https://github.com/redqyb-lgtm/redqyb-lgtm.github.io`, планируется переезд на `https://theonlythumbs.github.io/` с редиректом со старого URL).
+- Сайт-портфолио обложек для YouTube: **ONLY thumbs** — **`https://theonlythumbs.github.io/`** (`https://github.com/theonlythumbs/theonlythumbs.github.io`, GitHub Pages, основной `origin`). Старый репозиторий `https://github.com/redqyb-lgtm/redqyb-lgtm.github.io` (`old-origin`) оставлен как редирект со старых писем с передачей `?ref=...`.
 - Статический сайт: `index.html` + `assets/` (`assets/only-thumbs-logo.png`, акцент `#ff420e` + тёмный монохром, личное фото `assets/avatar.png` в блоке Contact). Контакты на сайте: `mailto:theonlythumbs@gmail.com` и Telegram `https://t.me/Vladimir_Kharlov`.
 - Кода, связанного с Google Sheets, в репозитории нет. Таблица и настройки рассылки живут вне репозитория.
 
@@ -15,7 +15,7 @@
 | Antigravity | `/home/vova/Проекты/vladimir-thumbnails` | `main` |
 | OpenCode | `/home/vova/Проекты/vladimir-thumbnails-opencode` | `opencode/work` |
 
-GitHub CLI на машине авторизован как `redqyb-lgtm` (scopes: `repo`, `read:org`, `gist`).
+GitHub CLI на машине авторизован под двумя аккаунтами: `theonlythumbs` (активный для основного `origin`) и `redqyb-lgtm` (для `old-origin` редиректа), переключение через `gh auth switch --user ...`. При пуше на `github.com` использовать IPv4 (`git push -4`), т.к. IPv6 подвисает.
 
 ## Правила параллельной работы
 
@@ -51,9 +51,9 @@ GitHub CLI на машине авторизован как `redqyb-lgtm` (scopes
 - Автозапуск: `human-watch.timer` (user systemd) каждые 30 минут, окно 90 минут; сервис `human-watch.service`. Проверка: `systemctl --user list-timers human-watch.timer`, журнал: `journalctl --user -u human-watch.service -n 20`.
 - Критерии «человек» в стороже: есть событие `scroll` / `thumbnail_open` / `contact_click` / `mobile_feed_preview`; либо ≥20 с вовлечённого времени; либо ≥2 просмотра и ≥10 с. Русский язык браузера = свой (не тревожит). 800x600, 375x667, 1024x1024 и iOS с 1920x1080 = бот.
 - 01.12 проверка: два захода из Индии (Бенгалуру 17:18 и Мумбаи 18:21 по времени свойства) по ссылке `?ref=aditya-singh-fitness` — по 5 с, 0 вовлечённости, одинаковый профиль iPhone 16 Pro / Safari / 402x874. Вердикт: почтовый сканер, а не люди. Пробное уведомление сторожа отправлено, id `1a22e3a4f11e140b`.
-- Google Search Console: ресурс `https://redqyb-lgtm.github.io/` добавлен вручную через веб-интерфейс 01.12, подтверждён способом «HTML-файл». Файл `googlee91caf89808d382c.html` лежит в корне репозитория, задеплоен в `main` коммитом `85c0e12`, отдаётся с кодом 200. Файл удалять нельзя — иначе Google снимет подтверждение.
+- Google Search Console: старый ресурс `https://redqyb-lgtm.github.io/` подтверждён файлом `googlee91caf89808d382c.html` (файл оставлен в ветке редиректа `old-origin`). Новый сайт `https://theonlythumbs.github.io/` можно добавить в Search Console вручную (для него `sitemap.xml` и `robots.txt` уже лежат в `main` и ведут на `https://theonlythumbs.github.io/sitemap.xml`).
 - Search Console API и Site Verification API недоступны: OAuth-клиент Gemini CLI принадлежит проекту `1087654160852`, а в нём эти API выключены и включить их нельзя. OAuth-вход при этом работает: токен со scope `webmasters` + `siteverification` сохранён в `~/.config/yt-thumbnails/secrets/searchconsole_token.json`, скрипты `~/.local/share/yt-thumbnails-tools/searchconsole_auth.py` и `searchconsole.py` готовы, но команды `list/add/token/verify` вернут 403, пока API не включён в доступном проекте.
-- Sitemap и robots.txt добавлены 01.12 (`sitemap.xml` + `robots.txt` в корне репозитория на `main`). Карту `https://redqyb-lgtm.github.io/sitemap.xml` можно отправить в Search Console вручную (раздел Sitemaps).
+- Sitemap и robots.txt обновлены на `https://theonlythumbs.github.io/` (`sitemap.xml` + `robots.txt` в корне репозитория на `main`). Карту `https://theonlythumbs.github.io/sitemap.xml` можно отправить в Search Console вручную (раздел Sitemaps).
 - Сторож ответов Gmail: `~/.local/share/yt-thumbnails-tools/reply_watch.py` + `reply-watch.timer` (каждые 15 мин). Шлёт в `@redqyb_watch_bot` только реальные ответы на рассылку (совпадение по ветке отправленного письма или email из таблицы лидов, с фильтром от `noreply`, `mailer-daemon`, `List-Unsubscribe`, `Auto-Submitted`).
 - Автосинхронизация агентов: `AGENTS.md` в корне + глобальный skill `~/.gemini/config/skills/vladimir-thumbnails-sync/SKILL.md` + `~/.local/share/yt-thumbnails-tools/sync_repos.sh` (запускается по обращению к проекту, без фонового таймера).
 - Управление обоими сторожами: `watch_ctl` (симлинк на `~/.local/share/yt-thumbnails-tools/watch_ctl.sh`). Команды: `on`, `off`, `status`, `remove` (управляют `human-watch.timer` и `reply-watch.timer`).
