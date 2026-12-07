@@ -880,6 +880,16 @@
       track('lead_visit', { page_location: window.location.href });
     }
 
+    let scrollTracked = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTracked) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 200 && window.scrollY / max >= 0.4) {
+        scrollTracked = true;
+        track('scroll_40');
+      }
+    }, { passive: true });
+
     function setTab(mode) {
       btnFull.classList.toggle('active', mode === 'full');
       btnYt.classList.toggle('active', mode === 'yt');
