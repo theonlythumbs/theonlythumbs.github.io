@@ -415,11 +415,20 @@
       gap: 16px;
     }
     .contact-left img {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
       object-fit: cover;
       border: 1px solid rgba(255, 66, 14, 0.35);
+      flex: none;
+    }
+    .contact-name {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
     }
     .contact-left h2 { font-size: 20px; font-weight: 700; }
     .contact-left p { color: var(--muted); font-size: 14px; margin-top: 2px; }
@@ -436,6 +445,12 @@
       border-top: 1px solid var(--border);
       margin-top: 24px;
     }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-hover);
+    }
+    footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
     /* Lightbox Modal */
     .modal {
@@ -800,14 +815,16 @@
     <section id="contact">
       <div class="contact-row">
         <div class="contact-left">
-          <img src="assets/only-thumbs-logo.png?v=4" alt="ONLY thumbs">
+          <img src="assets/avatar.png?v=5" alt="Владимир">
           <div>
+            <p class="contact-name">Владимир</p>
             <h2>Let’s work on your next video</h2>
             <p>Send a video topic or rough title for a concept.</p>
           </div>
         </div>
         <div class="contact-actions">
           <a class="btn btn-primary" href="mailto:theonlythumbs@gmail.com?subject=YouTube%20Thumbnail%20Inquiry">Email: theonlythumbs@gmail.com</a>
+          <a class="btn btn-secondary" href="https://t.me/Vladimir_Kharlov" target="_blank" rel="noopener">Telegram: @Vladimir_Kharlov</a>
           <button class="btn btn-secondary" type="button" id="copyEmailBtn">Copy Email</button>
         </div>
       </div>
@@ -816,7 +833,7 @@
 
   <footer>
     <div class="container">
-      ONLY thumbs — YouTube Thumbnail Design
+      ONLY thumbs — YouTube Thumbnail Design · Владимир, <a href="https://t.me/Vladimir_Kharlov" target="_blank" rel="noopener">@Vladimir_Kharlov</a>
     </div>
   </footer>
 
